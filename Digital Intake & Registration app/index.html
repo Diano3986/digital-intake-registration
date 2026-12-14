@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Intake &amp; Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="layout">
+
+<aside class="side">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">DI</span>
+    <div>
+      <strong>Digital Intake</strong>
+      <small>Programme registration</small>
+    </div>
+  </div>
+
+  <nav aria-label="Main navigation">
+    <a href="#dashboard" data-v="dashboard">Dashboard</a>
+    <a href="#form" data-v="form" data-new>New registration</a>
+    <a href="#records" data-v="records">Records</a>
+    <a href="#reports" data-v="reports">Reports &amp; export</a>
+  </nav>
+
+  <div class="privacy">
+    <strong>Privacy notice</strong>
+    <p>Records are stored only in this browser (localStorage). They are not encrypted and are never sent anywhere. Do not enter real confidential data.</p>
+  </div>
+</aside>
+
+<main id="main" tabindex="-1">
+
+<div id="demoBanner" class="banner" hidden>
+  <span>Demonstration data is loaded. All names and details are fictional.</span>
+  <button type="button" class="btn small" id="rmDemo">Remove demo data</button>
+</div>
+
+<section id="view-dashboard" hidden aria-labelledby="h-dash">
+  <h1 id="h-dash">Dashboard</h1>
+  <div class="cards" id="cards"></div>
+
+  <div class="panel">
+    <h2>Registrations by status</h2>
+    <div id="statusBar" class="bar" role="img"></div>
+    <ul id="legend" class="legend"></ul>
+  </div>
+</section>
+
+<section id="view-form" hidden aria-labelledby="h-form">
+  <h1 id="h-form">New registration</h1>
+
+  <p class="hint">
+    Fields marked
+    <span class="req" aria-hidden="true">*</span>
+    <span class="sr"> with an asterisk</span>
+    are required. All other fields are optional.
+  </p>
+
+  <div id="success" class="success" role="status" tabindex="-1" hidden></div>
+  <div id="errSummary" class="errsum" role="alert" tabindex="-1" hidden></div>
+
+  <form id="regForm" novalidate>
+
+    <fieldset>
+      <legend>1. Applicant information</legend>
+
+      <div class="grid">
+
+        <div class="field">
+          <label for="name">Full name <span class="req">*</span></label>
+          <input id="name" name="name" autocomplete="name" aria-describedby="err-name">
+          <span class="err" id="err-name"></span>
+        </div>
+
+        <div class="field">
+          <label for="idNumber">ID number <small>(optional, 11 digits)</small></label>
+          <input id="idNumber" name="idNumber" inputmode="numeric" maxlength="11" aria-describedby="err-idNumber">
+          <span class="err" id="err-idNumber"></span>
+        </div>
+
+        <div class="field">
+          <label for="gender">Gender <small>(optional)</small></label>
+          <select id="gender" name="gender">
+            <option value="">Prefer not to say</option>
+            <option>Female</option>
+            <option>Male</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dob">Date of birth <small>(optional)</small></label>
+          <input id="dob" name="dob" type="date" aria-describedby="err-dob">
+          <span class="err" id="err-dob"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number <span class="req">*</span></label>
+          <input id="phone" name="phone" type="tel" placeholder="081 234 5678 or +264 81 234 5678" autocomplete="tel" aria-describedby="err-phone">
+          <span class="err" id="err-phone"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address <span class="req">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="err-email">
+          <span class="err" id="err-email"></span>
+        </div>
+
+        <div class="field">
+          <label for="town">Town / residential location <span class="req">*</span></label>
+          <input id="town" name="town" aria-describedby="err-town">
+          <span class="err" id="err-town"></span>
+        </div>
+
+        <div class="field">
+          <label for="region">Region <span class="req">*</span></label>
+          <select id="region" name="region" aria-describedby="err-region"></select>
+          <span class="err" id="err-region"></span>
+        </div>
+
+        <div class="field wide">
+          <label for="address">Physical address <small>(optional)</small></label>
+          <input id="address" name="address" autocomplete="street-address">
+        </div>
+
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Programme / initiative</legend>
+
+      <div class="grid">
+
+        <div class="field">
+          <label for="programme">Programme or initiative <span class="req">*</span></label>
+          <select id="programme" name="programme" aria-describedby="err-programme"></select>
+          <span class="err" id="err-programme"></span>
+        </div>
+
+        <div class="field">
+          <label for="category">Programme category <span class="req">*</span></label>
+          <select id="category" name="category" aria-describedby="err-category"></select>
+          <span class="err" id="err-category"></span>
+        </div>
+
+        <div class="field">
+          <label for="appDate">Application date <span class="req">*</span></label>
+          <input id="appDate" name="appDate" type="date" aria-describedby="err-appDate">
+          <span class="err" id="err-appDate"></span>
+        </div>
+
+        <div class="field">
+          <label for="partDate">Intended participation date <span class="req">*</span></label>
+          <input id="partDate" name="partDate" type="date" aria-describedby="err-partDate">
+          <span class="err" id="err-partDate"></span>
+        </div>
+
+        <div class="field">
+          <label for="progLocation">Location of programme <span class="req">*</span></label>
+          <input id="progLocation" name="progLocation" aria-describedby="err-progLocation">
+          <span class="err" id="err-progLocation"></span>
+        </div>
+
+        <div class="field">
+          <label for="regType">Registration type <span class="req">*</span></label>
+          <select id="regType" name="regType" aria-describedby="err-regType">
+            <option value="">Select type</option>
+            <option>New Applicant</option>
+            <option>Returning Participant</option>
+          </select>
+          <span class="err" id="err-regType"></span>
+        </div>
+
+        <div class="field wide">
+          <label for="reason">Reason for applying <span class="req">*</span></label>
+          <textarea id="reason" name="reason" rows="3" maxlength="600" aria-describedby="err-reason"></textarea>
+          <span class="err" id="err-reason"></span>
+        </div>
+
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Coordinator / administration</legend>
+
+      <div class="grid">
+
+        <div class="field">
+          <label for="coordName">Coordinator name <span class="req">*</span></label>
+          <input id="coordName" name="coordName" aria-describedby="err-coordName">
+          <span class="err" id="err-coordName"></span>
+        </div>
+
+        <div class="field">
+          <label for="coordPhone">Coordinator contact number <span class="req">*</span></label>
+          <input id="coordPhone" name="coordPhone" type="tel" aria-describedby="err-coordPhone">
+          <span class="err" id="err-coordPhone"></span>
+        </div>
+
+        <div class="field">
+          <label for="dept">Responsible department / organisation <span class="req">*</span></label>
+          <input id="dept" name="dept" aria-describedby="err-dept">
+          <span class="err" id="err-dept"></span>
+        </div>
+
+        <div class="field">
+          <label for="officer">Assigned administrative officer <small>(optional)</small></label>
+          <input id="officer" name="officer">
+        </div>
+
+        <div class="field wide">
+          <label for="adminNotes">Additional administrative notes <small>(optional)</small></label>
+          <textarea id="adminNotes" name="adminNotes" rows="2" maxlength="600"></textarea>
+        </div>
+
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Application status</legend>
+
+      <div class="grid">
+
+        <div class="field">
+          <label for="status">Status <span class="req">*</span></label>
+          <select id="status" name="status"></select>
+        </div>
+
+        <div class="field wide">
+          <label for="remarks">Internal remarks <small>(optional)</small></label>
+          <textarea id="remarks" name="remarks" rows="2" maxlength="600"></textarea>
+        </div>
+
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Declaration</legend>
+
+      <div class="field check">
+        <input id="declaration" name="declaration" type="checkbox" aria-describedby="err-declaration">
+        <label for="declaration">I confirm that the information supplied is accurate and complete. <span class="req">*</span></label>
+        <span class="err" id="err-declaration"></span>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button class="btn primary" type="submit" id="saveBtn">Save registration</button>
+      <button class="btn" type="button" id="clearBtn">Clear form</button>
+      <button class="btn" type="button" id="cancelEdit" hidden>Cancel editing</button>
+    </div>
+
+  </form>
+</section>
+
+<section id="view-records" hidden aria-labelledby="h-rec">
+  <h1 id="h-rec">Registration records</h1>
+
+  <div class="filters">
+
+    <div class="field">
+      <label for="q">Search name or ID</label>
+      <input id="q" type="search" placeholder="e.g. Shikongo or REG-2026-0002">
+    </div>
+
+    <div class="field">
+      <label for="fProg">Programme</label>
+      <select id="fProg"></select>
+    </div>
+
+    <div class="field">
+      <label for="fStatus">Status</label>
+      <select id="fStatus"></select>
+    </div>
+
+  </div>
+
+  <p id="count" class="hint" aria-live="polite"></p>
+  <div id="empty" class="empty" hidden></div>
+
+  <div class="tablewrap">
+    <table id="tbl">
+      <caption class="sr">Registration records</caption>
+
+      <thead>
+        <tr>
+          <th scope="col" aria-sort="none"><button class="sort" data-k="id">Registration ID</button></th>
+          <th scope="col" aria-sort="none"><button class="sort" data-k="name">Applicant</button></th>
+          <th scope="col" aria-sort="none"><button class="sort" data-k="programme">Programme</button></th>
+          <th scope="col" aria-sort="none"><button class="sort" data-k="progLocation">Location</button></th>
+          <th scope="col" aria-sort="none"><button class="sort" data-k="appDate">Application date</button></th>
+          <th scope="col" aria-sort="none"><button class="sort" data-k="coordName">Coordinator</button></th>
+          <th scope="col" aria-sort="none"><button class="sort" data-k="status">Status</button></th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="view-reports" hidden aria-labelledby="h-rep">
+  <h1 id="h-rep">Reports &amp; export</h1>
+
+  <div class="panel">
+    <h2>Export records</h2>
+    <p class="hint">Exports include all records. ID numbers and free-text reasons are left out of the CSV to limit exposure of personal data.</p>
+
+    <div class="actions">
+      <button class="btn primary" id="expCsv" type="button">Download CSV</button>
+      <button class="btn" id="expJson" type="button">Download JSON</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Summary</h2>
+    <p id="repTotal"></p>
+    <div class="grid3" id="repTables"></div>
+  </div>
+
+  <div class="panel danger">
+    <h2>Reset application</h2>
+    <p class="hint">Permanently deletes every record stored in this browser.</p>
+    <button class="btn warn" id="resetAll" type="button">Delete all records</button>
+  </div>
+</section>
+
+</main>
+</div>
+
+<dialog id="viewDlg" aria-labelledby="vTitle">
+  <h2 id="vTitle">Registration details</h2>
+  <div id="vBody"></div>
+  <form method="dialog">
+    <button class="btn primary">Close</button>
+  </form>
+</dialog>
+
+<dialog id="confirmDlg" aria-labelledby="cTitle">
+  <h2 id="cTitle"></h2>
+  <p id="cMsg"></p>
+  <form method="dialog" class="actions">
+    <button class="btn" value="cancel">Cancel</button>
+    <button class="btn warn" value="ok" id="cOk">Confirm</button>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
